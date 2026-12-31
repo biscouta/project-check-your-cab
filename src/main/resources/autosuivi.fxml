@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<BorderPane xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.autosuivie.AutoSuivi">
+  <center><TabPane tabClosingPolicy="UNAVAILABLE"><tabs>
+    <Tab text="Véhicules">
+      <VBox spacing="12" style="-fx-padding: 16;">
+        <FlowPane hgap="12" vgap="8">
+          <VBox><Label text="Marque"/><TextField fx:id="brand" prefWidth="150"/></VBox>
+          <VBox><Label text="Modèle"/><TextField fx:id="model" prefWidth="150"/></VBox>
+          <VBox><Label text="Immatriculation"/><TextField fx:id="plate" prefWidth="150"/></VBox>
+          <VBox><Label text="Année"/><TextField fx:id="year" prefWidth="150"/></VBox>
+          <VBox><Label text="Kilométrage"/><TextField fx:id="km" prefWidth="150"/></VBox>
+        </FlowPane>
+        <HBox spacing="8">
+          <Button text="Ajouter" onAction="#addVehicle"/>
+          <Button text="Mettre à jour les km" onAction="#updateKm"/>
+          <Button text="Supprimer" onAction="#deleteVehicle"/>
+        </HBox>
+        <ListView fx:id="fleet" VBox.vgrow="ALWAYS"><placeholder><Label text="Aucune donnée"/></placeholder></ListView>
+      </VBox>
+    </Tab>
+    <Tab text="Types d’entretien">
+      <VBox spacing="12" style="-fx-padding: 16;">
+        <FlowPane hgap="12" vgap="8">
+          <VBox><Label text="Nom"/><TextField fx:id="name" prefWidth="150"/></VBox>
+          <VBox><Label text="Intervalle (km)"/><TextField fx:id="intervalKm" text="0" prefWidth="150"/></VBox>
+          <VBox><Label text="Intervalle (mois)"/><TextField fx:id="months" text="0" prefWidth="150"/></VBox>
+        </FlowPane>
+        <HBox spacing="8">
+          <Button text="Ajouter" onAction="#addType"/>
+          <Button text="Supprimer" onAction="#deleteType"/>
+        </HBox>
+        <ListView fx:id="catalog" VBox.vgrow="ALWAYS"><placeholder><Label text="Aucune donnée"/></placeholder></ListView>
+      </VBox>
+    </Tab>
+    <Tab text="Entretiens">
+      <VBox spacing="12" style="-fx-padding: 16;">
+        <FlowPane hgap="12" vgap="8">
+          <VBox><Label text="Véhicule"/><ComboBox fx:id="car" prefWidth="150"/></VBox>
+          <VBox><Label text="Type"/><ComboBox fx:id="kind" prefWidth="150"/></VBox>
+          <VBox><Label text="Date"/><DatePicker fx:id="date" editable="false" prefWidth="150"/></VBox>
+          <VBox><Label text="Kilométrage"/><TextField fx:id="serviceKm" prefWidth="150"/></VBox>
+          <VBox><Label text="Prix"/><TextField fx:id="price" prefWidth="150"/></VBox>
+          <VBox><Label text="Garage"/><TextField fx:id="garage" prefWidth="150"/></VBox>
+        </FlowPane>
+        <HBox spacing="8">
+          <Button text="Enregistrer" onAction="#addEntry"/>
+          <Button text="Supprimer" onAction="#deleteEntry"/>
+        </HBox>
+        <ListView fx:id="history" VBox.vgrow="ALWAYS"><placeholder><Label text="Aucune donnée"/></placeholder></ListView>
+      </VBox>
+    </Tab>
+    <Tab text="Échéances">
+      <VBox spacing="12" style="-fx-padding: 16;">
+
+        <ListView fx:id="alerts" VBox.vgrow="ALWAYS"><placeholder><Label text="Aucune donnée"/></placeholder></ListView>
+      </VBox>
+    </Tab>
+  </tabs></TabPane></center>
+  <bottom>
+    <HBox alignment="CENTER_LEFT" spacing="12" style="-fx-padding: 8 16;">
+      <Button text="Actualiser" onAction="#reload"/>
+      <Label fx:id="status"/>
+    </HBox>
+  </bottom>
+</BorderPane>
